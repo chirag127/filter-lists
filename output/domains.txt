@@ -1,4 +1,4 @@
-# chirag127 Custom Filter List — plain domains
+# chirag127 Custom Filter List â€” plain domains
 # Updated: 2026-07-28
 # Only supplements OISD + AdGuard defaults
 3gppnetwork.org
