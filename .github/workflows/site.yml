@@ -1,0 +1,27 @@
+name: Deploy project site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/site.config.json
+      - docs/**
+      - CHANGELOG.md
+      - .github/workflows/site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  site:
+    uses: chirag127/project-pages/.github/workflows/deploy-site.yml@main
+    with:
+      project-name: filter-lists
+      config: site/site.config.json
+      production-branch: main
+      submodules: "false"
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

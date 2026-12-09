@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
+  "site": {
+    "title": "filter-lists",
+    "description": "Custom DNS and browser filter lists that add to OISD Full and the AdGuard DNS filter.",
+    "url": "https://filter-lists.oriz.in",
+    "repoUrl": "https://github.com/chirag127/filter-lists"
+  },
+  "projects": [
+    {
+      "slug": "filter-lists",
+      "name": "chirag127 Custom Filter List",
+      "type": "data",
+      "repoUrl": "https://github.com/chirag127/filter-lists",
+      "summary": "A small custom block list for DNS filters and ad blockers. It holds only domains that OISD Full and the AdGuard DNS filter do not block. Enable those two lists first, then add this one.",
+      "license": "MIT",
+      "details": {
+        "lists": [
+          {
+            "name": "Block list (Adblock syntax)",
+            "url": "https://raw.githubusercontent.com/chirag127/filter-lists/5b29e4f/output/adblock.txt",
+            "format": "adblock",
+            "description": "For AdGuard (all products), uBlock Origin and Pi-hole v6. Covers ad loaders, analytics, Microsoft telemetry, mobile trackers, paywall engines and social trackers."
+          },
+          {
+            "name": "Block list (hosts file)",
+            "url": "https://raw.githubusercontent.com/chirag127/filter-lists/5b29e4f/output/hosts.txt",
+            "format": "hosts",
+            "description": "The same domains as 0.0.0.0 entries. For a hosts file, Pi-hole or AdGuard Home."
+          },
+          {
+            "name": "Block list (plain domains)",
+            "url": "https://raw.githubusercontent.com/chirag127/filter-lists/5b29e4f/output/domains.txt",
+            "format": "other",
+            "description": "One domain per line. For NextDNS custom lists and most DNS resolvers."
+          },
+          {
+            "name": "Global allow list",
+            "url": "https://raw.githubusercontent.com/chirag127/filter-lists/5b29e4f/custom/allowlist/global.txt",
+            "format": "adblock",
+            "description": "Domains to always allow. It overrides this block list and the default lists."
+          }
+        ],
+        "stats": [
+          { "label": "Blocked domains", "value": "129" },
+          { "label": "Allowed domains", "value": "57" },
+          { "label": "Sanitized NextDNS profiles", "value": "6" },
+          { "label": "List date", "value": "2026-07-28" }
+        ]
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "contact": "https://github.com/chirag127/filter-lists/issues",
+        "dataCollected": [],
+        "dataStored": [],
+        "dataSent": [
+          {
+            "data": "Your IP address and the request details, each time your blocker downloads a list",
+            "recipient": "GitHub, which hosts the list files at raw.githubusercontent.com",
+            "purpose": "To deliver the list file. This project does not receive or see these requests."
+          }
+        ],
+        "retention": "This project keeps no data about you. GitHub keeps its own server logs under the GitHub privacy statement.",
+        "permissions": [],
+        "notes": "The lists are plain text files. They contain no code, no tracking and no telemetry. Your blocker or DNS service decides what to do with them."
+      }
+    }
+  ]
+}
