@@ -1,0 +1,23 @@
+# Title: chirag127 Custom — Microsoft Telemetry (hosts)
+# Description: Blocked domains in hosts file format.
+# Source: custom/blocklist/microsoft.txt
+# Rules: 17
+# Updated: 2026-12-10
+# Homepage: https://github.com/chirag127/filter-lists
+0.0.0.0 ascstats.iobit.com
+0.0.0.0 copilot-telemetry.githubusercontent.com
+0.0.0.0 dc.services.visualstudio.com
+0.0.0.0 default.exp-tas.com
+0.0.0.0 device.auth.xboxlive.com
+0.0.0.0 downloads.hpanalytics.net
+0.0.0.0 footprintdns.com
+0.0.0.0 lfghub-anonymous.xboxlive.com
+0.0.0.0 mobile.events.data.microsoft.com
+0.0.0.0 profile.xboxlive.com
+0.0.0.0 self.events.data.microsoft.com
+0.0.0.0 stats.iobit.com
+0.0.0.0 umwatson.events.data.microsoft.com
+0.0.0.0 v10.events.data.microsoft.com
+0.0.0.0 v20.events.data.microsoft.com
+0.0.0.0 vortex.data.microsoft.com
+0.0.0.0 xboxlive.com

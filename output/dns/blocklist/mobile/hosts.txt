@@ -1,0 +1,44 @@
+# Title: chirag127 Custom — Mobile Trackers (hosts)
+# Description: Blocked domains in hosts file format.
+# Source: custom/blocklist/mobile.txt
+# Rules: 38
+# Updated: 2026-12-10
+# Homepage: https://github.com/chirag127/filter-lists
+0.0.0.0 9apps.com
+0.0.0.0 9appsapk.cc
+0.0.0.0 9appsinstall.com
+0.0.0.0 abroad.api.comm.intl.miui.com
+0.0.0.0 ad-snaptube.app
+0.0.0.0 adconfig.splayerapp.com
+0.0.0.0 adconfig.wynk.in
+0.0.0.0 ads.appbundledownload.com
+0.0.0.0 api.accelerator.intl.miui.com
+0.0.0.0 apm-rum-ind.inf.miui.com
+0.0.0.0 batchlogging4-noneu.truecaller.com
+0.0.0.0 cdn-game-lobby.v-mate.mobi
+0.0.0.0 data.mistat.india.xiaomi.com
+0.0.0.0 emo.v-mate.mobi
+0.0.0.0 feedback.india.miui.com
+0.0.0.0 globalnileapi.market.xiaomi.com
+0.0.0.0 i2-idm.api.io.mi.com
+0.0.0.0 idm.iot.mi.com
+0.0.0.0 jupiter.intl.sys.miui.com
+0.0.0.0 log.apk.v-mate.mobi
+0.0.0.0 mxaserver.mxplay.com
+0.0.0.0 p1-play.edge4k.com
+0.0.0.0 p1-play.kgslb.com
+0.0.0.0 p2-play.edge4k.com
+0.0.0.0 p2-play.kgslb.com
+0.0.0.0 play-kakao-iy6fljvv.kgslb.com
+0.0.0.0 play.kakao.com
+0.0.0.0 pubfinity.com
+0.0.0.0 push.snaptube.app
+0.0.0.0 sb.scorecardresearch.com
+0.0.0.0 sdkconfig.ad.india.xiaomi.com
+0.0.0.0 sensors.snaptube.app
+0.0.0.0 statusapi.micloud.xiaomi.net
+0.0.0.0 survey-noneu.truecaller.com
+0.0.0.0 t1-wg2vgaja.kgslb.com
+0.0.0.0 t1.daumcdn.net
+0.0.0.0 tracking.india.miui.com
+0.0.0.0 us04logfiles.zoom.us

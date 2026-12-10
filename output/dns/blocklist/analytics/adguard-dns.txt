@@ -1,0 +1,36 @@
+! Title: chirag127 Custom — Analytics & Crash Reporters (AdGuard DNS)
+! Description: DNS-level rules for AdGuard DNS, AdGuard Home and other DNS filters.
+! Source: custom/blocklist/analytics.txt
+! Rules: 29
+! Updated: 2026-12-10
+! Homepage: https://github.com/chirag127/filter-lists
+! Expires: 1 day
+||a.nel.cloudflare.com^
+||aios.soinluck.com^
+||analytics-tcp.mintegral.net^
+||app-measurement.com^
+||billingapi.lecturenotes.in^
+||bugly.qcloud.com^
+||byteoversea.com^
+||crashlytics.com^
+||crashlyticsreports-pa.googleapis.com^
+||display.io^
+||evt.splayerapp.com^
+||google-analytics.com^
+||in.appcenter.ms^
+||log1.happymod.com^
+||matomo.darken.eu^
+||metric.gstatic.com^
+||omtrdc.net^
+||opentelemetry.io^
+||pay.hungama.com^
+||rayjump.com^
+||returnyoutubedislikeapi.com^
+||scorecardresearch.com^
+||sentry-cdn.com^
+||sentry.io^
+||ssl.google-analytics.com^
+||stat.tiara.kakao.com^
+||stat1.hungama.ind.in^
+||tcpay.in^
+||ziffdavis.com^

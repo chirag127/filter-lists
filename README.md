@@ -26,11 +26,40 @@ Then subscribe to the custom list below.
 
 ## Subscription URLs
 
+These combined lists hold every domain from `custom/blocklist/`.
+
 | Format | URL | Compatible with |
 |--------|-----|-----------------|
 | Adblock syntax | `https://raw.githubusercontent.com/chirag127/filter-lists/main/output/adblock.txt` | AdGuard (all), uBlock Origin, Pi-hole v6 |
 | Plain domains | `https://raw.githubusercontent.com/chirag127/filter-lists/main/output/domains.txt` | NextDNS custom, most resolvers |
 | Hosts file | `https://raw.githubusercontent.com/chirag127/filter-lists/main/output/hosts.txt` | /etc/hosts, Pi-hole, AdGuard Home |
+
+## DNS lists per source list
+
+Each source list in `custom/<group>/<name>.txt` also gets its own DNS-ready files in
+`output/dns/<group>/<name>/`. The base URL is
+`https://raw.githubusercontent.com/chirag127/filter-lists/main/output/dns/<group>/<name>/`.
+
+| File | Format | Use with |
+|------|--------|----------|
+| `domains.txt` | One blocked domain per line | NextDNS, Pi-hole |
+| `hosts.txt` | `0.0.0.0 domain` | Hosts file, Pi-hole, AdGuard Home |
+| `adguard-dns.txt` | `\|\|domain^` blocks and `@@\|\|domain^` exceptions | AdGuard DNS, AdGuard Home |
+| `allow-domains.txt` | One allowed domain per line | NextDNS and Pi-hole allowlists (only for lists with exceptions) |
+
+Example: `output/dns/blocklist/paywall/domains.txt`.
+A pure allowlist, such as `custom/allowlist/global.txt`, gets only `adguard-dns.txt` and `allow-domains.txt`.
+
+Only rules a DNS blocker can apply are kept:
+
+- Kept: `||domain^`, `||domain^$important`, `||domain^|` and `$all`.
+- Exceptions: `@@||domain^` become allowlist entries. An exception removes the domain from the
+  block files, unless only the block rule is `$important`.
+- Dropped: cosmetic rules (`##`, `#@#`, `#?#`, `#$#`), scriptlets (`##+js(`, `#%#`), rules with a
+  path or port, wildcards, regex rules, IP addresses, and any other `$` option such as
+  `$third-party` or `$domain=`.
+- Domains are lower-cased, IDN is converted to punycode, and duplicates are removed. The output is sorted.
+- An invalid domain fails the build, and nothing is written.
 
 ## Custom allowlist
 
@@ -43,66 +72,38 @@ https://raw.githubusercontent.com/chirag127/filter-lists/main/custom/allowlist/g
 ```
 filter-lists/
 ├── custom/
-│   ├── blocklist/
-│   │   ├── ads.txt          — ad loaders, bid SDKs
-│   │   ├── analytics.txt    — crash reporters, analytics
-│   │   ├── microsoft.txt    — Microsoft/Xbox telemetry
-│   │   ├── misc.txt         — remaining entries
-│   │   ├── mobile.txt       — mobile-specific trackers (incl. Xiaomi/MIUI)
-│   │   ├── paywall.txt      — paywall engines
-│   │   └── social.txt       — Facebook, consent banners
+│   ├── blocklist/           — source lists in adblock syntax (edit these)
 │   └── allowlist/
 │       └── global.txt       — always-allow list
-├── nextdns/
-│   └── config/              — sanitized NextDNS profile exports (6 profiles)
-│       └── README.md        — import instructions
-├── output/                  — subscribe to these URLs (generated)
-│   ├── adblock.txt
-│   ├── domains.txt
-│   └── hosts.txt
-├── docs/                    — per-platform setup guides
-│   ├── nextdns.md
-│   ├── adguard-dns.md
-│   ├── adguard-home.md
-│   ├── adguard-extension.md
-│   ├── ublock-origin.md
-│   └── pihole.md
-└── scripts/
-    ├── build.py             — regenerate output/ from custom/
-    └── strip-wildcards.py   — strip *. prefix from NextDNS raw export format
+├── output/                  — generated; do not edit
+│   ├── adblock.txt          — combined block list (adblock syntax)
+│   ├── domains.txt          — combined block list (plain domains)
+│   ├── hosts.txt            — combined block list (hosts format)
+│   └── dns/<group>/<name>/  — DNS-ready files per source list
+├── scripts/
+│   ├── build-dns.ts         — builds output/ from custom/
+│   └── lib/adblock-dns.ts   — rule parser, validator and renderers
+└── tests/                   — node --test suites and fixtures
 ```
 
-## Regenerating output/
+## Build, test and lint
 
-```bash
-python scripts/build.py
-```
+Node 24 or later. Run `npm ci` once.
 
-Run after editing any file in `custom/blocklist/`. Commit the updated `output/` files together.
+| Command | What it does |
+|---------|--------------|
+| `npm run build` | Rebuild `output/` from `custom/` |
+| `npm run check` | Exit 1 if `output/` is out of date |
+| `npm test` | Run the tests |
+| `npm run lint` | Biome and `tsc --noEmit` |
 
-## Setup guides
-
-- [NextDNS](docs/nextdns.md)
-- [AdGuard DNS](docs/adguard-dns.md)
-- [AdGuard Home](docs/adguard-home.md)
-- [AdGuard Extension](docs/adguard-extension.md)
-- [uBlock Origin](docs/ublock-origin.md)
-- [Pi-hole](docs/pihole.md)
+A file keeps its old `Updated:` date when nothing else in it changed.
+The GitHub Action `.github/workflows/dns-lists.yml` runs the tests, lint and build on every push
+to `main` that changes a source list or the scripts. It commits changed outputs back with a bot commit.
 
 ## License
 
 MIT
-
-## Current tree state
-
-The `HEAD` commit `eca1f0e` removed tracked files from the working tree.
-The lists, scripts, docs and configs above live in commit `5b29e4f`.
-To inspect them without changing the tree: `git show 5b29e4f:scripts/build.py`.
-
-## Test
-
-There is no test suite. CI (`.github/workflows/validate.yml`) runs
-`python scripts/build.py` and fails if `output/` differs from the committed files.
 
 ## Knowledge
 

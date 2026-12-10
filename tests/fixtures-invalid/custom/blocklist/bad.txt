@@ -1,0 +1,4 @@
+! Title: Fixture Invalid List
+||fine.example.com^
+||bad_tld.c_m^
+||-leading-hyphen.example.com^

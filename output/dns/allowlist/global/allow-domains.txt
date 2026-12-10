@@ -1,0 +1,63 @@
+# Title: chirag127 Custom — Global Allowlist (allowlist domains)
+# Description: Allowed domains for DNS allowlists such as NextDNS and Pi-hole. One domain per line.
+# Source: custom/allowlist/global.txt
+# Rules: 57
+# Updated: 2026-12-10
+# Homepage: https://github.com/chirag127/filter-lists
+a.nel.cloudflare.com
+academia.edu
+adguard.com
+adregain.com
+adtidy.org
+ajay.app
+autopagerize.net
+bittorrent.am
+bountysource.com
+bt4g.com
+bugsnag.com
+buymeacoffee.com
+catchjs.com
+cinehub.wtf
+doubleclick.net
+download.cnet.com
+engineering.fb.com
+ggpht.com
+github.io
+githubassets.com
+glitchtip.com
+gmail.com
+goodreads.com
+google.com
+googleapis.com
+googleusercontent.com
+googlevideo.com
+greasyfork.org
+gstatic.com
+hg.adblockplus.org
+hugedomains.com
+liberapay.com
+nextdns.io
+opencollective.com
+parking.godaddy.com
+patreon.com
+paypal.com
+paypal.me
+raw.githubusercontent.com
+reddit.com
+research.fb.com
+researchgate.net
+rollbar.com
+sentry.dev
+sentry.io
+shelljacket.us
+timetravel.mementoweb.org
+torrentseeker.com
+tubeoffline.com
+us-central1-jumpcutbackend.cloudfunctions.net
+vardhaman.org
+webcache.googleusercontent.com
+wikimedia.org
+www.gstatic.com
+ycombinator.com
+youtube.com
+ytimg.com

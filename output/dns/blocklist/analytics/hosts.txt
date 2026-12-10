@@ -1,0 +1,35 @@
+# Title: chirag127 Custom — Analytics & Crash Reporters (hosts)
+# Description: Blocked domains in hosts file format.
+# Source: custom/blocklist/analytics.txt
+# Rules: 29
+# Updated: 2026-12-10
+# Homepage: https://github.com/chirag127/filter-lists
+0.0.0.0 a.nel.cloudflare.com
+0.0.0.0 aios.soinluck.com
+0.0.0.0 analytics-tcp.mintegral.net
+0.0.0.0 app-measurement.com
+0.0.0.0 billingapi.lecturenotes.in
+0.0.0.0 bugly.qcloud.com
+0.0.0.0 byteoversea.com
+0.0.0.0 crashlytics.com
+0.0.0.0 crashlyticsreports-pa.googleapis.com
+0.0.0.0 display.io
+0.0.0.0 evt.splayerapp.com
+0.0.0.0 google-analytics.com
+0.0.0.0 in.appcenter.ms
+0.0.0.0 log1.happymod.com
+0.0.0.0 matomo.darken.eu
+0.0.0.0 metric.gstatic.com
+0.0.0.0 omtrdc.net
+0.0.0.0 opentelemetry.io
+0.0.0.0 pay.hungama.com
+0.0.0.0 rayjump.com
+0.0.0.0 returnyoutubedislikeapi.com
+0.0.0.0 scorecardresearch.com
+0.0.0.0 sentry-cdn.com
+0.0.0.0 sentry.io
+0.0.0.0 ssl.google-analytics.com
+0.0.0.0 stat.tiara.kakao.com
+0.0.0.0 stat1.hungama.ind.in
+0.0.0.0 tcpay.in
+0.0.0.0 ziffdavis.com

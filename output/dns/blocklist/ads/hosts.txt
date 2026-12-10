@@ -1,0 +1,6 @@
+# Title: chirag127 Custom — Ad Loaders & Bid SDKs (hosts)
+# Description: Blocked domains in hosts file format.
+# Source: custom/blocklist/ads.txt
+# Rules: 0
+# Updated: 2026-12-10
+# Homepage: https://github.com/chirag127/filter-lists

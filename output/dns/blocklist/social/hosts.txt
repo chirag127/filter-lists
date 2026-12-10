@@ -1,0 +1,18 @@
+# Title: chirag127 Custom — Social & Consent (hosts)
+# Description: Blocked domains in hosts file format.
+# Source: custom/blocklist/social.txt
+# Rules: 12
+# Updated: 2026-12-10
+# Homepage: https://github.com/chirag127/filter-lists
+0.0.0.0 adservice.google.com
+0.0.0.0 connect.facebook.net
+0.0.0.0 cookielaw.org
+0.0.0.0 dit.whatsapp.net
+0.0.0.0 graph.facebook.com
+0.0.0.0 intercom.com
+0.0.0.0 intercom.io
+0.0.0.0 location.services.mozilla.com
+0.0.0.0 mqtt-mini.facebook.com
+0.0.0.0 patreon.com
+0.0.0.0 web.facebook.com
+0.0.0.0 webcache.googleusercontent.com

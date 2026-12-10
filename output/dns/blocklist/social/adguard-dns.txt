@@ -1,0 +1,19 @@
+! Title: chirag127 Custom — Social & Consent (AdGuard DNS)
+! Description: DNS-level rules for AdGuard DNS, AdGuard Home and other DNS filters.
+! Source: custom/blocklist/social.txt
+! Rules: 12
+! Updated: 2026-12-10
+! Homepage: https://github.com/chirag127/filter-lists
+! Expires: 1 day
+||adservice.google.com^
+||connect.facebook.net^
+||cookielaw.org^
+||dit.whatsapp.net^
+||graph.facebook.com^
+||intercom.com^
+||intercom.io^
+||location.services.mozilla.com^
+||mqtt-mini.facebook.com^
+||patreon.com^
+||web.facebook.com^
+||webcache.googleusercontent.com^

@@ -1,0 +1,52 @@
+! Title: Fixture Mixed List
+! Description: Every kind of rule the DNS extractor must handle.
+[Adblock Plus 2.0]
+
+! Kept: plain network rules for whole domains
+||ads.example.com^
+||tracker.example.org^$important
+||cdn.example.net^|
+||trailing-dot.example.com.^
+
+! Duplicates: same domain in another case, and again with $important
+||ADS.Example.COM^
+||ads.example.com^$important
+
+! IDN: Unicode and punycode spellings of the same domain
+||bücher.example^
+||xn--bcher-kva.example^
+
+! Exceptions
+@@||allowed.example.com^
+||blocked-then-allowed.example.com^
+@@||blocked-then-allowed.example.com^
+
+! Dropped: cosmetic rules
+example.com##.ad-banner
+##.global-ad
+example.com#@#.ad-banner
+example.com#?#div:has(> .ad)
+example.com#$#body { overflow: auto !important; }
+
+! Dropped: scriptlets
+example.com##+js(set-constant, adsEnabled, false)
+example.com#%#//scriptlet('abort-on-property-read', 'adsbygoogle')
+
+! Dropped: rules with a path
+||example.com/ads/banner.js
+||example.com/ads^
+|https://example.com/track^
+
+! Dropped: wildcards
+||*.wild.example.com^
+||wild*.example.com^
+
+! Dropped: options that do not mean "the whole domain"
+||script.example.com^$script
+||third.example.com^$third-party
+||scoped.example.com^$important,domain=news.example
+
+! Dropped: regex, IP address, bare text
+/ads[0-9]+\.js/
+||192.0.2.1^
+plain.example.com

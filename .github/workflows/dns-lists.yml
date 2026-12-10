@@ -1,0 +1,71 @@
+name: Build DNS lists
+
+# Rebuilds output/ from the adblock lists in custom/ and commits the result.
+# Fails when a source list has an invalid domain.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "custom/**/*.txt"
+      - "scripts/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dns-lists.yml"
+  pull_request:
+    paths:
+      - "custom/**/*.txt"
+      - "scripts/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dns-lists.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dns-lists-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build DNS lists
+        run: npm run build
+
+      - name: Commit changed outputs
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git add output
+          if git diff --cached --quiet; then
+            echo "Outputs unchanged; nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898231+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(output): rebuild DNS lists"
+          git push

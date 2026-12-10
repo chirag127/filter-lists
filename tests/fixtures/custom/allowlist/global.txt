@@ -1,0 +1,4 @@
+! Title: Fixture Allowlist
+@@||good.example.com^
+@@||Good.Example.com^
+@@||also-good.example.org^$important

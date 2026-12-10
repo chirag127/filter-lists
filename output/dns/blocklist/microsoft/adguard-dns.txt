@@ -1,0 +1,24 @@
+! Title: chirag127 Custom — Microsoft Telemetry (AdGuard DNS)
+! Description: DNS-level rules for AdGuard DNS, AdGuard Home and other DNS filters.
+! Source: custom/blocklist/microsoft.txt
+! Rules: 17
+! Updated: 2026-12-10
+! Homepage: https://github.com/chirag127/filter-lists
+! Expires: 1 day
+||ascstats.iobit.com^
+||copilot-telemetry.githubusercontent.com^
+||dc.services.visualstudio.com^
+||default.exp-tas.com^
+||device.auth.xboxlive.com^
+||downloads.hpanalytics.net^
+||footprintdns.com^
+||lfghub-anonymous.xboxlive.com^
+||mobile.events.data.microsoft.com^
+||profile.xboxlive.com^
+||self.events.data.microsoft.com^
+||stats.iobit.com^
+||umwatson.events.data.microsoft.com^
+||v10.events.data.microsoft.com^
+||v20.events.data.microsoft.com^
+||vortex.data.microsoft.com^
+||xboxlive.com^

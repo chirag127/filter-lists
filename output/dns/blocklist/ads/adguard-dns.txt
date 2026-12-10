@@ -1,0 +1,7 @@
+! Title: chirag127 Custom — Ad Loaders & Bid SDKs (AdGuard DNS)
+! Description: DNS-level rules for AdGuard DNS, AdGuard Home and other DNS filters.
+! Source: custom/blocklist/ads.txt
+! Rules: 0
+! Updated: 2026-12-10
+! Homepage: https://github.com/chirag127/filter-lists
+! Expires: 1 day

@@ -1,0 +1,10 @@
+! Title: chirag127 Custom — Miscellaneous (AdGuard DNS)
+! Description: DNS-level rules for AdGuard DNS, AdGuard Home and other DNS filters.
+! Source: custom/blocklist/misc.txt
+! Rules: 3
+! Updated: 2026-12-10
+! Homepage: https://github.com/chirag127/filter-lists
+! Expires: 1 day
+||3gppnetwork.org^
+||juspay.in^
+||payu.in^
