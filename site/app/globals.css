@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@chirag127/layout/theme.css";
+/* Fumadocs components take their colors from the shadcn tokens in the kit theme. */
+@import "fumadocs-ui/css/shadcn.css";
+@import "fumadocs-ui/css/preset.css";
+/* Kit and Fumadocs components ship as built JS; let Tailwind scan them. */
+@source "../node_modules/@chirag127/layout/dist";
+@source "../node_modules/fumadocs-ui/dist";
+
+@media print {
+  [data-slot="site-sidebar"],
+  header,
+  footer {
+    display: none !important;
+  }
+}

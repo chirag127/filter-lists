@@ -1,0 +1,45 @@
+{
+  "name": "filter-lists-site",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Project site for chirag127/filter-lists: Next.js 16 static export with Fumadocs components and the oriz-kit shell.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack && node scripts/postbuild.ts && pagefind --site out --output-subdir pagefind",
+    "preview": "node scripts/serve-out.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "check:budget": "node scripts/check-budget.ts",
+    "check:files": "node scripts/check-files.ts",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@chirag127/layout": "file:./vendor/chirag127-layout-0.1.0.tgz",
+    "@chirag127/seo": "file:./vendor/chirag127-seo-0.2.0.tgz",
+    "fumadocs-core": "16.20.4",
+    "fumadocs-ui": "16.20.4",
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.13",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "pagefind": "1.6.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

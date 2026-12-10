@@ -1,0 +1,3 @@
+# Old Starlight sitemap paths now point at the single Next.js sitemap.
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301
