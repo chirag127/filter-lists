@@ -13,7 +13,16 @@
 // A file keeps its old `Updated:` date when nothing else in it changed.
 // The build fails, and writes nothing, if any rule has an invalid domain.
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import {
@@ -121,6 +130,38 @@ function staleDirs(root: string, lists: SourceList[]): string[] {
   return stale;
 }
 
+/** Stage writes first, then restore previous files if any publication operation fails. */
+function publish(changes: { file: string; text: string }[], removals: string[], root: string): void {
+  if (changes.length === 0 && removals.length === 0) return;
+  const staging = mkdtempSync(path.join(root, '.dns-build-'));
+  const applied: { file: string; backup?: string }[] = [];
+  try {
+    for (const [index, change] of changes.entries()) {
+      writeFileSync(path.join(staging, `new-${index}`), change.text);
+    }
+    for (const [index, change] of changes.entries()) {
+      mkdirSync(path.dirname(change.file), { recursive: true });
+      const backup = existsSync(change.file) ? path.join(staging, `old-${index}`) : undefined;
+      if (backup) renameSync(change.file, backup);
+      applied.push({ file: change.file, backup });
+      renameSync(path.join(staging, `new-${index}`), change.file);
+    }
+    for (const [index, file] of removals.entries()) {
+      const backup = path.join(staging, `removed-${index}`);
+      renameSync(file, backup);
+      applied.push({ file, backup });
+    }
+  } catch (error) {
+    for (const entry of applied.reverse()) {
+      rmSync(entry.file, { recursive: true, force: true });
+      if (entry.backup) renameSync(entry.backup, entry.file);
+    }
+    rmSync(staging, { recursive: true, force: true });
+    throw error;
+  }
+  rmSync(staging, { recursive: true, force: true });
+}
+
 function main(): number {
   const { values } = parseArgs({
     options: {
@@ -179,11 +220,7 @@ function main(): number {
     return total === 0 ? 0 : 1;
   }
 
-  for (const change of changes) {
-    mkdirSync(path.dirname(change.file), { recursive: true });
-    writeFileSync(change.file, change.text);
-  }
-  for (const file of [...leftovers, ...stale]) rmSync(file, { recursive: true, force: true });
+  publish(changes, [...leftovers, ...stale], root);
   console.log(
     `Built ${lists.length} lists; ${changes.length} file(s) written, ${leftovers.length + stale.length} removed`,
   );

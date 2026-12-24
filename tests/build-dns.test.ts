@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const script = path.join(here, '..', 'scripts', 'build-dns.ts');
@@ -127,6 +127,49 @@ describe('build-dns', () => {
     assert.equal(check.status, 1);
     assert.match(check.stderr, /stale: output[\\/]dns[\\/]allowlist[\\/]global/);
   });
+});
+
+describe('build-dns failed publication', () => {
+  function snapshot(root: string): Record<string, string> {
+    return Object.fromEntries(
+      readdirSync(path.join(root, 'output'), { recursive: true, withFileTypes: true })
+        .filter(entry => entry.isFile())
+        .map(entry => {
+          const file = path.join(entry.parentPath, entry.name);
+          return [path.relative(root, file), readFileSync(file, 'utf8')];
+        }),
+    );
+  }
+
+  for (const operation of ['writeFileSync', 'renameSync']) {
+    it(`preserves the previous output when ${operation} fails during a rebuild`, () => {
+      const root = copyFixture('fixtures');
+      assert.equal(build(root, '--date', '2026-01-02').status, 0);
+      const before = snapshot(root);
+      writeFileSync(path.join(root, 'custom/blocklist/mixed.txt'), '||new.example.test^\n');
+      const preload = path.join(root, 'fail-io.mjs');
+      writeFileSync(
+        preload,
+        `
+        import fs from 'node:fs';
+        import { syncBuiltinESMExports } from 'node:module';
+        const original = fs.${operation};
+        let calls = 0;
+        fs.${operation} = (...args) => {
+          if (++calls === 2) throw new Error('synthetic publication failure');
+          return original(...args);
+        };
+        syncBuiltinESMExports();
+      `,
+      );
+      const result = spawnSync(process.execPath, ['--import', pathToFileURL(preload).href, script, '--root', root], {
+        encoding: 'utf8',
+      });
+      assert.notEqual(result.status, 0, result.stdout);
+      assert.match(result.stderr, /synthetic publication failure/);
+      assert.deepEqual(snapshot(root), before);
+    });
+  }
 });
 
 describe('build-dns with invalid domains', () => {

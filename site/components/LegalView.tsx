@@ -9,11 +9,19 @@ function InlineParts({ parts }: { readonly parts: readonly Inline[] }) {
         const key = `${index}-${typeof part === 'string' ? part.slice(0, 12) : part.href}`;
         if (typeof part === 'string') return <span key={key}>{part}</span>;
         return part.href.startsWith('/') ? (
-          <Link key={key} href={part.href} className="font-medium underline underline-offset-4">
+          <Link
+            key={key}
+            href={part.href}
+            className="break-words font-medium underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
             {part.label}
           </Link>
         ) : (
-          <a key={key} href={part.href} className="font-medium underline underline-offset-4">
+          <a
+            key={key}
+            href={part.href}
+            className="break-words font-medium underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
             {part.label}
           </a>
         );
@@ -42,7 +50,7 @@ function BlockView({ block }: { readonly block: Block }) {
       );
     case 'table':
       return (
-        <div className="overflow-x-auto rounded-lg border">
+        <div className="min-w-0 max-w-full overflow-x-auto rounded-md border">
           <table className="w-full text-left text-sm">
             <thead className="bg-muted">
               <tr>
@@ -83,12 +91,12 @@ function blockKey(block: Block): string {
 
 export function LegalView({ doc }: { readonly doc: LegalDocument }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-6 break-words">
       <p className="text-muted-foreground">Last updated: {doc.lastUpdated}</p>
       {doc.pending && <BlockView block={doc.pending} />}
       {doc.sections.map((section) => (
         <section key={section.heading} className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">{section.heading}</h2>
+          <h2 className="text-balance text-xl font-semibold">{section.heading}</h2>
           {section.blocks.map((block) => (
             <BlockView key={blockKey(block)} block={block} />
           ))}

@@ -3,7 +3,7 @@
 // Used by Playwright (wrangler dev needs workerd, which does not run on every host).
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 const root = resolve(process.cwd(), process.argv[2] ?? 'out');
 const port = Number(process.env.PORT ?? 4322);
@@ -36,8 +36,10 @@ function send(res: import('node:http').ServerResponse, path: string, status = 20
   const headers: Record<string, string> = {
     'content-type': TYPES[extname(path)] ?? 'application/octet-stream',
   };
+  const stream = createReadStream(path);
+  stream.on('error', () => res.destroy());
   res.writeHead(status, headers);
-  createReadStream(path).pipe(res);
+  stream.pipe(res);
 }
 
 if (!existsSync(root)) {
@@ -46,10 +48,23 @@ if (!existsSync(root)) {
 }
 
 createServer((req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost');
-  const pathname = decodeURIComponent(url.pathname);
-  const target = normalize(join(root, pathname));
-  if (!target.startsWith(root)) {
+  let url: URL;
+  let pathname: string;
+  try {
+    url = new URL(req.url ?? '/', 'http://localhost');
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end('Bad path');
+    return;
+  }
+  const target = join(root, pathname);
+  const fromRoot = relative(root, target);
+  if (
+    pathname.includes('\0') ||
+    fromRoot === '..' ||
+    fromRoot.startsWith(`..${sep}`) ||
+    isAbsolute(fromRoot)
+  ) {
     res.writeHead(400).end('Bad path');
     return;
   }
@@ -69,7 +84,9 @@ createServer((req, res) => {
     send(res, `${target}.html`);
     return;
   }
-  send(res, join(root, '404.html'), 404);
+  const notFound = join(root, '404.html');
+  if (isFile(notFound)) send(res, notFound, 404);
+  else res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found');
 }).listen(port, '127.0.0.1', () => {
   console.log(`Serving ${root} at http://127.0.0.1:${port}/`);
 });

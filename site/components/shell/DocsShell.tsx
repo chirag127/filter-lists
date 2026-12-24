@@ -23,8 +23,9 @@ export function DocsShell({ brandName, nav, footer, brandIcon, children }: DocsS
       currentPath={pathname}
       linkComponent={Link}
       footer={footer}
-      search={{ label: 'Search this site', placeholder: 'Search lists, formats and policies...' }}
+      search={{ label: 'Search this site', placeholder: 'Search lists, formats and policies…' }}
       contentWidth="prose"
+      mainClassName="min-w-0 break-words"
     >
       {children}
     </KitShell>

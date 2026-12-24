@@ -9,11 +9,11 @@ interface LinkCardProps {
 /** A linked card in the shadcn look. Internal links use next/link. */
 export function LinkCard({ title, href, description }: LinkCardProps) {
   const className =
-    'group flex flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring';
+    'group flex min-w-0 touch-manipulation flex-col gap-1 break-words rounded-md border bg-card p-4 text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none';
   const body = (
     <>
-      <span className="font-semibold group-hover:underline">{title}</span>
-      <span className="text-sm text-muted-foreground">{description}</span>
+      <span className="text-balance font-semibold group-hover:underline">{title}</span>
+      <span className="text-pretty text-sm leading-6 text-muted-foreground">{description}</span>
     </>
   );
   return href.startsWith('/') ? (
@@ -28,7 +28,7 @@ export function LinkCard({ title, href, description }: LinkCardProps) {
 }
 
 export function CardGrid({ children }: { readonly children: React.ReactNode }) {
-  return <div className="grid gap-3 sm:grid-cols-2">{children}</div>;
+  return <div className="grid min-w-0 gap-3 sm:grid-cols-2">{children}</div>;
 }
 
 interface ButtonLinkProps {
@@ -39,7 +39,7 @@ interface ButtonLinkProps {
 
 export function ButtonLink({ href, children, variant = 'primary' }: ButtonLinkProps) {
   const base =
-    'inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring';
+    'inline-flex min-h-11 min-w-0 max-w-full touch-manipulation items-center justify-center gap-2 break-words rounded-md px-4 py-2 text-center text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none';
   const look =
     variant === 'primary'
       ? 'bg-primary text-primary-foreground hover:bg-primary/90'
