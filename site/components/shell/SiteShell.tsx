@@ -1,19 +1,20 @@
 // Server component: builds the sidebar from site.config.json at build time. The header, sidebar, drawer
-// and footer come from @chirag127/layout (oriz-kit). Nothing in the shell is sticky.
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+// and footer come from @chirag127/oriz-react (oriz-kit). Nothing in the shell is sticky.
+import type { SidebarNavGroup, SidebarProps } from '@chirag127/oriz-core';
 import type { ReactNode } from 'react';
 import { PROJECTS, pageHref, projectPages, SITE, TYPE_GROUP_LABELS } from '@/lib/config';
 import { DocsShell } from './DocsShell';
 
-const groups: NavGroup[] = PROJECTS.map((project) => ({
-  title: project.name,
-  defaultOpen: PROJECTS.length === 1,
-  items: projectPages(project).map((page) => ({ title: page.label, href: pageHref(project, page.slug) })),
+const groups: SidebarNavGroup[] = PROJECTS.map((project) => ({
+  label: project.name,
+  collapsible: true,
+  open: PROJECTS.length === 1,
+  items: projectPages(project).map((page) => ({ label: page.label, href: pageHref(project, page.slug) })),
 }));
 
-const NAV: SiteNav = {
+const NAV: SidebarProps = {
   label: SITE.title,
-  items: [{ title: 'All projects', href: '/' }],
+  items: [{ label: 'All projects', href: '/' }],
   groups,
 };
 
@@ -35,13 +36,13 @@ export function SiteShell({ children }: { readonly children: ReactNode }) {
       nav={NAV}
       brandIcon={BRAND_ICON}
       footer={{
-        brandName: SITE.title,
-        tagline: SITE.description,
+        name: SITE.title,
+        blurb: SITE.description,
         columns: [
           ...typeGroups.map((type) => ({
             title: TYPE_GROUP_LABELS[type],
             items: PROJECTS.filter((project) => project.type === type).map((project) => ({
-              title: project.name,
+              label: project.name,
               href: pageHref(project, ''),
             })),
           })),
@@ -49,10 +50,10 @@ export function SiteShell({ children }: { readonly children: ReactNode }) {
             title: 'More',
             items: [
               {
-                title: 'Source code (MIT)',
+                label: 'Source code (MIT)',
                 href: SITE.repoUrl ?? 'https://github.com/chirag127/filter-lists',
               },
-              { title: 'Oriz home', href: 'https://oriz.in/' },
+              { label: 'Oriz home', href: 'https://oriz.in/' },
             ],
           },
         ],

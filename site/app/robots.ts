@@ -1,4 +1,4 @@
-import { buildRobots } from '@chirag127/seo';
+import { buildRobots } from '@chirag127/oriz-seo';
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/config';
 

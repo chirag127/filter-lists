@@ -1,3 +1,4 @@
+import type { NavItem } from '@chirag127/oriz-core';
 import { getProject, PROJECTS, type ProjectConfig } from './config';
 
 export interface ProjectParams {
@@ -20,8 +21,8 @@ export async function resolveProject(params: Promise<ProjectParams>): Promise<Pr
 }
 
 export function projectCrumbs(project: ProjectConfig, current?: string) {
-  const crumbs: { title: string; href?: string }[] = [{ title: 'All projects', href: '/' }];
-  if (current) crumbs.push({ title: project.name, href: `/${project.slug}/` }, { title: current });
-  else crumbs.push({ title: project.name });
+  const crumbs: NavItem[] = [{ label: 'All projects', href: '/' }];
+  if (current) crumbs.push({ label: project.name, href: `/${project.slug}/` }, { label: current, href: '#' });
+  else crumbs.push({ label: project.name, href: `/${project.slug}/` });
   return crumbs;
 }

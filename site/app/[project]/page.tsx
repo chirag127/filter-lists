@@ -1,4 +1,4 @@
-import { datasetJsonLd, JsonLd } from '@chirag127/seo';
+import { datasetJsonLd, JsonLd } from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 import { ButtonLink, CardGrid, LinkCard } from '@/components/ListCard';
 import { PageHeader } from '@/components/PageHeader';

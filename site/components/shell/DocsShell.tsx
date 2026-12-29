@@ -1,14 +1,15 @@
 'use client';
 
-import { SiteShell as KitShell, type SiteFooterProps, type SiteNav } from '@chirag127/layout';
+import type { SidebarProps } from '@chirag127/oriz-core';
+import { OrizPageFrame, type OrizFooterProps } from '@chirag127/oriz-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 interface DocsShellProps {
   readonly brandName: string;
-  readonly nav: SiteNav;
-  readonly footer: Omit<SiteFooterProps, 'linkComponent'>;
+  readonly nav: SidebarProps;
+  readonly footer: Omit<OrizFooterProps, 'linkComponent'>;
   readonly brandIcon: ReactNode;
   readonly children: ReactNode;
 }
@@ -17,17 +18,20 @@ interface DocsShellProps {
 export function DocsShell({ brandName, nav, footer, brandIcon, children }: DocsShellProps) {
   const pathname = usePathname() ?? '/';
   return (
-    <KitShell
-      brand={{ name: brandName, href: '/', icon: brandIcon }}
-      nav={nav}
+    <OrizPageFrame
+      header={{
+        name: brandName,
+        homeHref: '/',
+        brandIcon,
+        searchLabel: 'Search this site',
+        search: { placeholder: 'Search lists, formats and policies…' },
+      }}
+      sidebar={nav}
       currentPath={pathname}
       linkComponent={Link}
       footer={footer}
-      search={{ label: 'Search this site', placeholder: 'Search lists, formats and policies…' }}
-      contentWidth="prose"
-      mainClassName="min-w-0 break-words"
     >
-      {children}
-    </KitShell>
+      <div className="min-w-0 break-words">{children}</div>
+    </OrizPageFrame>
   );
 }

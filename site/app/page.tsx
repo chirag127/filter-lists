@@ -1,4 +1,4 @@
-import { JsonLd, webSiteJsonLd } from '@chirag127/seo';
+import { JsonLd, webSiteJsonLd } from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 import { CardGrid, LinkCard } from '@/components/ListCard';
 import { PageHeader } from '@/components/PageHeader';

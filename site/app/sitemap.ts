@@ -1,4 +1,4 @@
-import { buildSitemap } from '@chirag127/seo';
+import { buildSitemap } from '@chirag127/oriz-seo';
 import type { MetadataRoute } from 'next';
 import { PROJECTS, pageHref, projectPages, SITE } from '@/lib/config';
 

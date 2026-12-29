@@ -1,4 +1,4 @@
-import { buildMetadata, type SiteConfig } from '@chirag127/seo';
+import { buildMetadata, type SiteConfig } from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 import { SITE } from './config';
 

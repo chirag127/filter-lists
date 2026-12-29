@@ -1,10 +1,11 @@
+import type { NavItem } from '@chirag127/oriz-core';
 import type { ReactNode } from 'react';
 import { Crumbs } from './Crumbs';
 
 interface PageHeaderProps {
   readonly title: string;
   readonly description?: ReactNode;
-  readonly crumbs?: readonly { title: string; href?: string }[];
+  readonly crumbs?: readonly NavItem[];
 }
 
 /** Breadcrumbs, H1 and lead text. Every page carries data-pagefind-body on its main article. */
