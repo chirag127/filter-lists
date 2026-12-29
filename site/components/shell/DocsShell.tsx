@@ -24,7 +24,7 @@ export function DocsShell({ brandName, nav, footer, brandIcon, children }: DocsS
         homeHref: '/',
         brandIcon,
         searchLabel: 'Search this site',
-        search: { placeholder: 'Search lists, formats and policies…' },
+        search: { bundlePath: '/pagefind/', placeholder: 'Search lists, formats and policies…' },
       }}
       sidebar={nav}
       currentPath={pathname}
